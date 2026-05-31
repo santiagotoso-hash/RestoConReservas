@@ -1,0 +1,12 @@
+1. Como usuario invitado quiero poder registrarme y crear una cuenta nueva.
+	a. Formulario con Nombre, Apellido, edad, email, foto, direccion.
+
+2. Como usuario registrado quiero poder iniciar sesion con mis credenciales.
+3. Como usuario registrado quiero poder reservar una mesa y un horario.
+	a. Formulario basico para creacion de reserva. Fecha, hora y alergicos.
+	b. Una vez realizada la reserva, que se envie un email de confirmación.
+4. Como usuario registrado quiero poder cancelar la reserva.
+5. Como usuario registrado quiero poder cerrar sesion cuando salir.
+
+
+ 
