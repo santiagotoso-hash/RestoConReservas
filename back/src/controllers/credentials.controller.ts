@@ -1,20 +1,20 @@
-import { Credential, CredentialDTO } from "../types/credentials.type";
-import credentialsMocks from "../__mocks__/credentials.mock";
+import { CredentialDTO } from "../types/credentials.type";
+import { CredentialModel } from "../config/dataSource";
+import Credential from "../entities/Credential";
 
-export const credentialsService = (
+export const credentialsService = async (
   credential: CredentialDTO,
-): number | undefined => {
-  let resultado: number | undefined = undefined;
+): Promise<number | undefined> => {
 
-  const newCredential: Credential = {
-    id: credentialsMocks.length + 1,
-    ...credential,
+  const newCredential: Credential = CredentialModel.create({
+    username: credential.username,
+    password: credential.password,
+  });
+  
+  await CredentialModel.save(newCredential);
+
+  return newCredential.id;
+
   };
-  credentialsMocks.push(newCredential);
-  resultado = newCredential.id;
-
-  return resultado;
-};
-
 
 

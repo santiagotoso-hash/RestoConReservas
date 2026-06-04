@@ -1,11 +1,14 @@
+import { Entity, Column } from "typeorm";
+
 export interface UserData {
-  name: string;
+  // name: string;
   email: string;
   birthdate: Date; // ISO date string YYYY-MM-DD
   nDni: string; // número de documento
 }
 
 export interface UserDTO extends UserData {
+  username: string;
   password: string;
 }
 

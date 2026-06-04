@@ -1,33 +1,33 @@
-import credentialsMocks from "../__mocks__/credentials.mock";
-import { Credential, CredentialDTO } from "../types/credentials.type";
+import { CredentialModel } from "../config/dataSource";
+import { CredentialDTO } from "../types/credentials.type";
+import Credential from "../entities/Credential";
 
-export const credentialsService = (
+export const credentialsService = async (
   credential: CredentialDTO,
-): number | undefined => {
+): Promise<number> => {
+  const newCredential = CredentialModel.create(credential);
+
+  await CredentialModel.save(newCredential);
+
+  return newCredential.id;
+};
+
+export const validateCredentialService = async (
+  credential: CredentialDTO,
+): Promise<number | undefined> => {
   let resultado: number | undefined = undefined;
-
-  const newCredential: Credential = {
-    id: credentialsMocks.length + 1,
-    ...credential,
-  };
-
-  credentialsMocks.push(newCredential);
-  resultado = newCredential.id;
-  // Genera un nuevo ID basado en la longitud actual del array
   return resultado;
 };
 
-export const validateCredentialService = (
+export const validateCredential = async (
   credential: CredentialDTO,
-):number | undefined => {
-  let resultado: number | undefined = undefined;
+): Promise<Credential | null> => {
+  const credentialFound = await CredentialModel.findOne({
+    where: {
+      username: credential.username,
+      password: credential.password,
+    },
+  });
 
-  const credentialFound = credentialsMocks.find(
-    (c) => c.username === credential.username && c.password === credential.password
-  );  
-  if (credentialFound) {
-    resultado = credentialFound.id;
-  } 
-
-  return resultado;
+  return credentialFound;
 };

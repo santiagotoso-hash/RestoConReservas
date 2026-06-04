@@ -1,47 +1,82 @@
-import { usersMocks } from "../__mocks__/user.mock";
-import { User, UserDTO } from "../types/users.types";
-import { credentialsService } from "./credentials.service";
+import { UserDTO } from "../types/users.types";
+import { UserModel, CredentialModel } from "../config/dataSource";
+import User from "../entities/User";
 
-export const getAllUserService = () => {
-  return usersMocks;
+//TRAER USUARIOS
+export const getAllUserService = async (): Promise<User[]> => {
+  return await UserModel.find();
 };
 
-export const getUserByIdService = (id: number): User | undefined => {
-  const result = usersMocks.find((user) => user.id === id);
+//TRAER USUARIOS POR ID
+export const getUserByIdService = async (id: number): Promise<User | null> => {
+  const result = await UserModel.findOneBy({ id });
 
   return result;
 };
 
-export const createUserService = (newUser: UserDTO): User | undefined => {
-  const { name, email, birthdate, nDni, password } = newUser;
+//CREAR USUARIOS
+export const createUserService = async (newUser: UserDTO) => {
+  const { email, birthdate, nDni, username, password } = newUser;
 
-  const isUserExist = usersMocks.find(
-    (user) => user.email === email || user.nDni === nDni,
-  );
+  // console.log("Service funcionando");
+
+  const isUserExist = await UserModel.findOne({
+    where: [{ email }, { nDni }, { username }],
+  });
 
   if (isUserExist) {
     return undefined;
   }
 
-  const newUserId = credentialsService({
-    username: email,
+  // 👇 AQUI É O LUGAR CERTO
+
+  const credentialExists = await CredentialModel.findOne({
+    where: { username },
+  });
+
+  if (credentialExists) {
+    throw new Error("Credential already exists");
+  }
+
+  const credential = CredentialModel.create({
+    username,
     password,
   });
 
-  if (!newUserId) {
-    return undefined;
-  }
+  await CredentialModel.save(credential);
 
-  const newUserCreated: User = {
-    id: usersMocks.length + 1,
-    name,
-    birthdate,
+  const user = UserModel.create({
+    username,
     email,
+    birthdate,
     nDni,
-    credentialsId: newUserId,
-  };
+    credential,
+  });
 
-  usersMocks.push(newUserCreated);
+  await UserModel.save(user);
 
-  return newUserCreated;
+  return user;
+};
+
+export const validateUserService = async (
+  credential: UserDTO,
+): Promise<User | undefined> => {
+  const { email } = credential;
+
+  const user = await UserModel.findOne({
+    where: {
+      email,
+    },
+    relations: {
+      credential: true,
+    },
+  });
+
+  return user || undefined;
+};
+
+export const deleteUserService = async (id: number): Promise<boolean> => {
+  const result = await UserModel.delete(id);
+
+  return result.affected !== 0;
 };

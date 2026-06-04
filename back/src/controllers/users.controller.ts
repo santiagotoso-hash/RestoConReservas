@@ -3,52 +3,73 @@ import {
   getAllUserService,
   getUserByIdService,
   createUserService,
+  deleteUserService,
 } from "../services/user.services";
 
-const users = [];
+// const users = [];
 
-export const getAllUsers = (req: Request, res: Response) => {
+export const getAllUsers = async (req: Request, res: Response) => {
   try {
-    const result = getAllUserService();
-    res.status(200).json(result);
+    const result = await getAllUserService();
+    return res.status(200).json(result);
   } catch (error) {
-    res.status(500).json({ getAllUserService: error });
+    return res.status(500).json({ error });
   }
 };
 
-export const getUserById = (req: Request, res: Response) => {
+export const getUserById = async (req: Request, res: Response) => {
   const { id } = req.params;
+
   try {
-    const result = getUserByIdService(Number(id));
-    if (result) {
-      res.status(200).json(result);
-    } else {
-      res.status(404).json({ message: "User not found" });
+    const result = await getUserByIdService(Number(id));
+
+    if (!result) {
+      return res.status(404).json({
+        message: "User not found",
+      });
     }
+
+    return res.status(200).json(result);
   } catch (error) {
-    res.status(500).json({ message: error });
+    return res.status(500).json({
+      error,
+    });
   }
 };
 
-export const registerUser = (req: Request, res: Response) => {
-  const { name, email, birthdate, nDni, password } = req.body;
+// CREAR USUARIO
+export const registerUser = async (req: Request, res: Response) => {
+  const { email, birthdate, nDni, username, password } = req.body;
+  // console.log("Controller funcionando");
+
   try {
-    const result = createUserService({
-      name,
+    const result = await createUserService({
+      // name,
+      username,
       email,
       birthdate,
       nDni,
       password,
     });
+
     if (!result) {
       return res.status(400).json({
         message: "User ya existe",
       });
     }
-    console.log("Controller funcionando");
+
     console.log(result);
+
     return res.status(201).json(result);
   } catch (error) {
+    console.error("REGISTER ERROR:", error);
+
+    if (error instanceof Error) {
+      return res.status(400).json({
+        message: error.message,
+      });
+    }
+
     return res.status(500).json({
       message: "Internal Server Error",
     });
@@ -64,7 +85,24 @@ export const updateUser = (req: Request, res: Response) => {
   res.status(200).json({ message: `Update user ${id}` });
 };
 
-export const deleteUser = (req: Request, res: Response) => {
+export const deleteUser = async (req: Request, res: Response) => {
   const { id } = req.params;
-  res.status(200).json({ message: `Delete user ${id}` });
+
+  try {
+    const result = await deleteUserService(Number(id));
+
+    if (!result) {
+      return res.status(404).json({
+        message: "User not found",
+      });
+    }
+
+    return res.status(200).json({
+      message: "User deleted successfully",
+    });
+  } catch (error) {
+    return res.status(500).json({
+      message: "Internal Server Error",
+    });
+  }
 };

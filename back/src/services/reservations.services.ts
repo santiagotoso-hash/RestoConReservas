@@ -1,34 +1,21 @@
 import { Request, Response } from "express";
-import reservationsMocks from "../__mocks__/reservations.mock";
-import { Reservation } from "../types/reservations.type";
+import { ReservationModel, UserModel } from "../config/dataSource";
+import Reservation from "../entities/Reservation";
 
-export const getAllReservationsService = (): Reservation[] => {
-  let result: Reservation[] = [];
-  result = reservationsMocks;
-  return result;
+//GET TODAS LAS RESERVAS
+export const getAllReservationsService = async (): Promise<Reservation[]> => {
+  return await ReservationModel.find();
 };
 
-export const getReservationByIdService = (
+// GET RESERVA POR ID
+export const getReservationByIdService = async (
   id: number,
-): Reservation | undefined => {
-  const result: Reservation | undefined = reservationsMocks.find(
-    (reservation) => reservation.id === id,
-  );
-  return result;
+): Promise<Reservation | null> => {
+  return ReservationModel.findOneBy({ id });
 };
 
-// COMO LO HICE YO
-// export const getAllReservationsService = (req: Request, res: Response) => {
-//   try {
-// const result = reservationsMocks;
-// res.status(200).json(result);
-//   } catch (error) {
-// res.status(500).json({ message: error });
-//   };
-// };
-//
-
-export const scheduleAppointmentService = ({
+// AGENDAR RESERVA
+export const scheduleReservationService = async ({
   date,
   time,
   userId,
@@ -36,34 +23,37 @@ export const scheduleAppointmentService = ({
   date: Date;
   time: string;
   userId: number;
-}) => {
-  let result = null;
+}): Promise<Reservation | null> => {
+  const user = await UserModel.findOneBy({
+    id: userId,
+  });
 
-  const newReservation: Reservation = {
-    date,
-    time,
-    id: reservationsMocks.length + 1,
-    userId,
-    status: "active",
-  };
-  reservationsMocks.push(newReservation);
-  result = newReservation;
-  return result;
-};
-
-export const cancelReservationService = (id: number) => {
-  let result = null;
-  const reservationIndex = reservationsMocks.findIndex(
-    (reservation) => reservation.id === id,
-  );
-
-  if (
-    reservationIndex !== -1 &&
-    reservationsMocks[reservationIndex].status === "active"
-  ) {
-    reservationsMocks[reservationIndex].status = "cancelled";
-    result = reservationsMocks[reservationIndex].id;
+  if (!user) {
+    return null;
   }
 
-  return result;
+  const reservation = ReservationModel.create({
+    date,
+    time,
+    status: "active",
+    user,
+  });
+  await ReservationModel.save(reservation);
+  return reservation;
+};
+
+// CANCELAR RESERVA
+
+export const cancelReservationService = async (
+  id: number,
+): Promise<Reservation | null> => {
+  const reservation = await ReservationModel.findOneBy({ id });
+
+  if (!reservation || reservation.status === "cancelled") {
+    return null;
+  }
+
+  reservation.status = "cancelled";
+  await ReservationModel.save(reservation);
+  return reservation;
 };
