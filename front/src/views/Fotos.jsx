@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import styles from "./fotos.module.css";
 import FotosMocksData from "../mocks/fotosMokcs.jsx";
 
