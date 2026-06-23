@@ -46,7 +46,7 @@ const Register = () => {
     const formToSend = {
       date: form.date,
       time: form.time,
-      userId: user.id,
+      // userId: user.id,
     };
 
     // 🔹 3. VALIDACIÓN
@@ -61,6 +61,7 @@ const Register = () => {
         "http://localhost:3100/reservations/schedule",
         formToSend,
       );
+      console.log("RESERVA CREADA:", response.data);
 
       Swal.fire({
         icon: "success",
@@ -96,17 +97,22 @@ const Register = () => {
       errors.time = "El horario es obligatorio";
     }
 
-    if (!form.userId) {
-      errors.userId = "El usuario es obligatorio";
-    }
+    // if (!form.userId) {
+    //   errors.userId = "El usuario es obligatorio";
+    // }
 
     return errors;
   };
 
   return (
     <div className={styles.registerConteiner}>
-      {/* FORMULARIO */}
       <form className={styles.formContainer} onSubmit={crearReserva}>
+        <div className={styles.titulo}>
+          <h1>
+            Ingrese fecha y hora <br />
+            de su reserva
+          </h1>
+        </div>
         <div className={styles.campo}>
           <label htmlFor="username">Fecha de la Reserva</label>
           <div className={styles.inputGroup}>
@@ -133,7 +139,7 @@ const Register = () => {
             <span className={styles.error}>{errors.time || ""} </span>
           </div>
         </div>
-        <div className={styles.campo}>
+        {/* <div className={styles.campo}>
           <label htmlFor="userId">Usuario</label>
           <div className={styles.inputGroup}>
             <input
@@ -145,7 +151,7 @@ const Register = () => {
             />
             <span className={styles.error}>{errors.userId || ""} </span>{" "}
           </div>{" "}
-        </div>
+        </div> */}
 
         <div></div>
         <button type="submit" disabled={Object.keys(errors).length > 0}>
@@ -155,6 +161,5 @@ const Register = () => {
     </div>
   );
 };
-console.log("teste de form");
 
 export default Register;

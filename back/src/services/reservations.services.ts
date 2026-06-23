@@ -68,7 +68,7 @@ export const cancelReservationService = async (
   id: number,
 ): Promise<Reservation | null> => {
   const reservation = await ReservationRepository.findOneBy({ id });
-console.log("teste");
+  console.log("teste");
 
   if (!reservation || reservation.status === "cancelled") {
     return null;
@@ -77,4 +77,21 @@ console.log("teste");
   reservation.status = "cancelled";
   await ReservationRepository.save(reservation);
   return reservation;
+};
+
+export const getReservationsByUserIdService = async (
+  userId: number,
+): Promise<Reservation[]> => {
+  return await ReservationRepository.find({
+    where: {
+      user: {
+        id: userId,
+      },
+    },
+    relations: {
+      user: true,
+    },
+
+  });
+  console.log("🔥 USER SERVICE EJECUTADO", userId);
 };

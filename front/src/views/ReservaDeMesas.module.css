@@ -1,5 +1,5 @@
 .registerConteiner {
-  background-image: url("../assets/mesacomida.jpg");
+  background-image: url("../assets/food\ table.jpg");
   background-size: cover;
   background-position: center;
   width: 100vw;
@@ -24,9 +24,10 @@
 }
 
 .titulo {
-  display: grid;
-  grid-template-columns: 180px 1fr;
-  align-items: center;
+  display: flex;
+  align-items: top;
+  padding: 50px;
+  text-align: center;
 }
 
 .campo {

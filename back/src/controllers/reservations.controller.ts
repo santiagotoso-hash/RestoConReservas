@@ -5,6 +5,7 @@ import {
   getReservationByIdService,
   scheduleReservationService,
   cancelReservationService,
+  getReservationsByUserIdService
 } from "../services/reservations.services";
 
 export const getAllReservationConstroller = async (
@@ -82,5 +83,21 @@ export const cancelReservationController = async (
   }
 };
 
+export const getReservationByUserIdController = async (
+  req: Request,
+  res: Response,
+) => {
+  try {
+    const { id } = req.params;
 
+    console.log("USER ID:", id);
+    console.log("🔥 USER CONTROLLER EJECUTADO");
 
+    const result = await getReservationsByUserIdService(Number(id));
+
+    return res.status(200).json(result);
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ message: error });
+  }
+};

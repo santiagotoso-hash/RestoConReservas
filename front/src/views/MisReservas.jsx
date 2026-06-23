@@ -10,6 +10,9 @@ const MisReservas = () => {
   useEffect(() => {
     const user = JSON.parse(localStorage.getItem("user"));
 
+    console.log("Usuario:", user);
+    console.log("ID:", user?.id);
+
     if (!user?.id) return;
 
     const fetchReservas = async () => {
@@ -17,7 +20,6 @@ const MisReservas = () => {
         const res = await axios.get(
           `http://localhost:3100/reservations/user/${user.id}`,
         );
-
         setReservas(res.data);
 
         localStorage.setItem("reservas", JSON.stringify(res.data));
@@ -28,9 +30,10 @@ const MisReservas = () => {
 
     fetchReservas();
   }, []);
+
   return (
     <>
-      <h1>Mis Reservas:</h1>
+      <h1 className={styles.title}>Mis Reservas:</h1>
       <div className={styles.CardConteiner}>
         {reservas.map((reserva) => {
           return <Reserva key={reserva.id} misReservas={reserva} />;

@@ -27,7 +27,7 @@ const Reserva = ({ misReservas }) => {
 
   return (
     <div className={styles.CardReservation}>
-      <p>{misReservas.date}</p>
+      <p>{new Date(misReservas.date).toLocaleDateString("es-AR")}</p>
       <p>{misReservas.time}</p>
       <p>{misReservas.status}</p>
 
