@@ -3,10 +3,12 @@ import {
   getAllUsers,
   getUserById,
   registerUser,
-  loginUser,
+  loginUserController,
   updateUser,
   deleteUser,
+  getUserbyName,
 } from "../controllers/users.controller";
+import { upload } from "../middlewares/upload";
 
 const userRoutes = Router();
 
@@ -14,13 +16,17 @@ const userRoutes = Router();
 userRoutes.get("/", getAllUsers);
 
 // REGISTRAR USER
-userRoutes.post("/register", registerUser);
+userRoutes.post("/register", upload.single("photo"), registerUser);
 
 // LOGIN
-userRoutes.post("/login", loginUser);
+userRoutes.post("/login", loginUserController);
+
+// GET USER BY NAME
+userRoutes.get("/name/:username", getUserbyName);
 
 // GET USERS BY ID
 userRoutes.get("/:id", getUserById);
+
 
 userRoutes.put("/:id", updateUser);
 

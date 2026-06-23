@@ -1,26 +1,51 @@
 import { UserDTO } from "../types/users.types";
-import { UserModel, CredentialModel } from "../config/dataSource";
+import {
+  // UserModel,
+  AppDataSource,
+} from "../config/dataSource";
 import User from "../entities/User";
+import { LoginDTO } from "../interfaces/IUsers";
+import { log } from "console";
+import UserRepository from "../repositories/UserRepository";
+import CredentialRepository from "../repositories/CredentialRepository";
 
 //TRAER USUARIOS
 export const getAllUserService = async (): Promise<User[]> => {
-  return await UserModel.find();
+  return await UserRepository.find({
+    relations: {
+      reservations: true,
+      // credential: true,  //MUESTRA LA CREDENCIAL CUANDO TRAIGO LOS USUARIOS, SI LO DEJO COMENTADO NO ME MUESTRA LA CREDENCIAL, SOLO LOS DATOS DEL USUARIO
+    },
+  });
 };
+
+// SI NO VINCULO EL APPSOURCE AL USER EN EL DATASOURCE, LO LLAMO DIRECTO ACA
+// export const getAllUserService = async () => {
+//   const users = await AppDataSource.getRepository(User).find();
+//   return users;
+// };
 
 //TRAER USUARIOS POR ID
 export const getUserByIdService = async (id: number): Promise<User | null> => {
-  const result = await UserModel.findOneBy({ id });
+  const result = await UserRepository.findById(id);
+
+  return result;
+};
+
+//TRAER USUARIOS POR NAME
+export const getUserByNameService = async (
+  name: string,
+): Promise<User | null> => {
+  const result = await UserRepository.findOneBy({ username: name });
 
   return result;
 };
 
 //CREAR USUARIOS
 export const createUserService = async (newUser: UserDTO) => {
-  const { email, birthdate, nDni, username, password } = newUser;
+  const { email, birthdate, nDni, username, password, profileImage } = newUser;
 
-  // console.log("Service funcionando");
-
-  const isUserExist = await UserModel.findOne({
+  const isUserExist = await UserRepository.findOne({
     where: [{ email }, { nDni }, { username }],
   });
 
@@ -28,9 +53,7 @@ export const createUserService = async (newUser: UserDTO) => {
     return undefined;
   }
 
-  // 👇 AQUI É O LUGAR CERTO
-
-  const credentialExists = await CredentialModel.findOne({
+  const credentialExists = await CredentialRepository.findOne({
     where: { username },
   });
 
@@ -38,32 +61,34 @@ export const createUserService = async (newUser: UserDTO) => {
     throw new Error("Credential already exists");
   }
 
-  const credential = CredentialModel.create({
+  const credential = CredentialRepository.create({
     username,
     password,
   });
 
-  await CredentialModel.save(credential);
+  await CredentialRepository.save(credential);
 
-  const user = UserModel.create({
+  const user = UserRepository.create({
     username,
     email,
     birthdate,
     nDni,
     credential,
+    profileImage,
   });
 
-  await UserModel.save(user);
+  await UserRepository.save(user);
 
   return user;
 };
 
+//VALIDAR USUARIOS Y PASSWORD
 export const validateUserService = async (
-  credential: UserDTO,
+  credential: LoginDTO,
 ): Promise<User | undefined> => {
-  const { email } = credential;
+  const { email, password } = credential;
 
-  const user = await UserModel.findOne({
+  const user = await UserRepository.findOne({
     where: {
       email,
     },
@@ -71,12 +96,62 @@ export const validateUserService = async (
       credential: true,
     },
   });
+  // console.log("EMAIL RECIBIDO:", email);
+  // console.log("PASSWORD RECIBIDO:", password);
+  // console.log("USER ENCONTRADO:", user);
 
-  return user || undefined;
+  if (!user) {
+    return undefined;
+  }
+  if (user.credential.password !== password) {
+    return undefined;
+  }
+  return user;
 };
 
-export const deleteUserService = async (id: number): Promise<boolean> => {
-  const result = await UserModel.delete(id);
+// UPDATE USUARIOS
 
-  return result.affected !== 0;
+export const updateUserService = async (
+  id: number,
+  updatedData: Partial<UserDTO>,
+): Promise<User | undefined> => {
+  const user = await UserRepository.findOneBy({ id });
+
+  if (!user) {
+    return undefined;
+  }
+  Object.assign(user, updatedData);
+
+  await UserRepository.save(user);
+
+  return user;
+};
+
+//DELETE USUARIOS
+export const deleteUserService = async (id: number): Promise<boolean> => {
+  try {
+    const user = await UserRepository.findOne({
+      where: { id },
+      relations: {
+        credential: true,
+      },
+    });
+    log("USER ENCONTRADO PARA ELIMINAR:", user);
+    if (!user) {
+      return false;
+    }
+
+    const result = await UserRepository.delete(id);
+
+    console.log("ELIMINANDO USER:", id);
+
+    await CredentialRepository.delete(user.credential.id);
+
+    console.log("ELIMINANDO CREDENTIAL:", user.credential.id);
+
+    return result.affected !== 0;
+  } catch (error) {
+    console.error("Error al eliminar el usuario:", error);
+    return false;
+  }
 };

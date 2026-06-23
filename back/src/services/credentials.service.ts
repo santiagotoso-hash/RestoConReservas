@@ -1,13 +1,13 @@
-import { CredentialModel } from "../config/dataSource";
 import { CredentialDTO } from "../types/credentials.type";
 import Credential from "../entities/Credential";
+import CredentialRepository from "../repositories/CredentialRepository";
 
 export const credentialsService = async (
   credential: CredentialDTO,
 ): Promise<number> => {
-  const newCredential = CredentialModel.create(credential);
+  const newCredential = CredentialRepository.create(credential);
 
-  await CredentialModel.save(newCredential);
+  await CredentialRepository.save(newCredential);
 
   return newCredential.id;
 };
@@ -22,7 +22,7 @@ export const validateCredentialService = async (
 export const validateCredential = async (
   credential: CredentialDTO,
 ): Promise<Credential | null> => {
-  const credentialFound = await CredentialModel.findOne({
+  const credentialFound = await CredentialRepository.findOne({
     where: {
       username: credential.username,
       password: credential.password,

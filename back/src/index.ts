@@ -1,6 +1,7 @@
 import { PORT } from "./config/envs";
 import server from "./server";
 import { AppDataSource } from "./config/dataSource";
+import "reflect-metadata";
 
 //INICIALIZA BASE DE DATOS Y SERVIDOR
 AppDataSource.initialize().then((res) => {

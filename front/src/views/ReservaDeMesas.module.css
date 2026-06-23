@@ -1,0 +1,63 @@
+.registerConteiner {
+  background-image: url("../assets/mesacomida.jpg");
+  background-size: cover;
+  background-position: center;
+  width: 100vw;
+  height: 100vh;
+  justify-content: flex-end;
+  align-items: center;
+  display: flex;
+}
+.formContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: rgba(243, 243, 243, 0.89);
+  align-self: center;
+  padding: 20px;
+  width: 500px; /* É obrigatório definir uma largura */
+  margin-left: auto;
+  margin-right: 130px;
+  height: 540px;
+  border-radius: 10px;
+}
+
+.titulo {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  align-items: center;
+}
+
+.campo {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.campo label {
+  text-align: right;
+  font-weight: bold;
+}
+
+.campo input {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 15px;
+  align-items: start;
+  margin-bottom: 15px;
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+.error {
+  color: red;
+  font-size: 12px;
+  margin-top: 4px;
+  margin-bottom: 0;
+}

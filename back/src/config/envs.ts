@@ -1,6 +1,8 @@
 import "dotenv/config";
 
 export const PORT = process.env.PORT || 3100;
+
+//POSTGRESQL
 export const DB_NAME = process.env.DB_NAME || "henry_food";
 export const DB_USER = process.env.DB_USER || "postgres";
 export const DB_PASSWORD = process.env.DB_PASSWORD || "Valen3004@";

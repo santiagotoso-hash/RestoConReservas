@@ -4,10 +4,13 @@ import {
   getUserByIdService,
   createUserService,
   deleteUserService,
+  updateUserService,
+  getUserByNameService,
+  validateUserService,
 } from "../services/user.services";
+import { UserDTO, User, LoginDTO } from "../interfaces/IUsers";
 
-// const users = [];
-
+// TRAER TODOS LOS USUARIOS
 export const getAllUsers = async (req: Request, res: Response) => {
   try {
     const result = await getAllUserService();
@@ -17,11 +20,31 @@ export const getAllUsers = async (req: Request, res: Response) => {
   }
 };
 
+// TRAER USUARIOS POR ID
 export const getUserById = async (req: Request, res: Response) => {
   const { id } = req.params;
-
   try {
     const result = await getUserByIdService(Number(id));
+
+    if (!result) {
+      return res.status(404).json({
+        message: "User not found",
+      });
+    }
+
+    return res.status(200).json(result);
+  } catch (error) {
+    return res.status(500).json({
+      error,
+    });
+  }
+};
+//GET USER BY NAME
+export const getUserbyName = async (req: Request, res: Response) => {
+  const { username } = req.params;
+
+  try {
+    const result = await getUserByNameService(String(username));
 
     if (!result) {
       return res.status(404).json({
@@ -39,9 +62,8 @@ export const getUserById = async (req: Request, res: Response) => {
 
 // CREAR USUARIO
 export const registerUser = async (req: Request, res: Response) => {
-  const { email, birthdate, nDni, username, password } = req.body;
-  // console.log("Controller funcionando");
-
+  const { email, birthdate, nDni, username, password, profileImage } = req.body;
+  const photoPath = req.file?.path;
   try {
     const result = await createUserService({
       // name,
@@ -50,6 +72,7 @@ export const registerUser = async (req: Request, res: Response) => {
       birthdate,
       nDni,
       password,
+      profileImage,
     });
 
     if (!result) {
@@ -69,22 +92,34 @@ export const registerUser = async (req: Request, res: Response) => {
         message: error.message,
       });
     }
-
     return res.status(500).json({
       message: "Internal Server Error",
     });
   }
 };
 
-export const loginUser = (req: Request, res: Response) => {
-  res.status(200).json({ message: "Login user" });
-};
-
-export const updateUser = (req: Request, res: Response) => {
+// UPDATE USUARIO
+export const updateUser = async (req: Request, res: Response) => {
   const { id } = req.params;
-  res.status(200).json({ message: `Update user ${id}` });
+
+  try {
+    const result = await updateUserService(Number(id), req.body);
+
+    if (!result) {
+      return res.status(404).json({
+        message: "User not found",
+      });
+    }
+
+    return res.status(200).json(result);
+  } catch (error) {
+    return res.status(500).json({
+      message: "Internal Server Error",
+    });
+  }
 };
 
+// DELETE USUARIO
 export const deleteUser = async (req: Request, res: Response) => {
   const { id } = req.params;
 
@@ -99,6 +134,30 @@ export const deleteUser = async (req: Request, res: Response) => {
 
     return res.status(200).json({
       message: "User deleted successfully",
+    });
+  } catch (error) {
+    return res.status(500).json({
+      message: "Internal Server Error",
+    });
+  }
+};
+
+// LOGIN USUARIO
+export const loginUserController = async (req: Request, res: Response) => {
+  const { email, password } = req.body;
+
+  try {
+    const user = await validateUserService({ email, password } as LoginDTO);
+
+    if (!user) {
+      return res.status(401).json({
+        message: "Invalid credentials",
+      });
+    }
+
+    return res.status(200).json({
+      message: "Login successful",
+      user,
     });
   } catch (error) {
     return res.status(500).json({

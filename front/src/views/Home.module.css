@@ -1,0 +1,113 @@
+.homeConteiner {
+  background-image: url("../assets/fotoHamb.jpeg");
+  background-size: cover;
+  background-position: center;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.destaques {
+  position: absolute;
+  right: 40px;
+  top: 60%;
+  transform: translateY(-50%);
+  margin-top: 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 350px;
+  background: rgba(243, 243, 243, 0.85);
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.card img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.destaquelogin {
+  position: absolute;
+  right: 40px;
+  top: 20%;
+  transform: translateY(-50%);
+  margin-top: 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.cardLogin {
+  /* display: flex; */
+  align-items: center;
+  height: 200px;
+  gap: 15px;
+  width: 350px;
+  background: rgba(243, 243, 243, 0.85);
+  padding: 10px;
+  border-radius: 10px;
+}
+.cardLogin h2 {
+  text-align: center;
+  margin: 0;
+}
+
+.cardLogin label {
+  font-weight: bold;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.cardLogin input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.botoes {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.botoes button {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.botoes button:first-child {
+  background: #e0e0e0;
+}
+
+.botoes button:last-child {
+  background: #ff6b00;
+  color: white;
+}
+
+.btnRegister {
+  background-color: #ff0000;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  text-align: center;
+  transition: 0.3s;
+}

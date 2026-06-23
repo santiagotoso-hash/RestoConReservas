@@ -45,13 +45,19 @@ export const createReservationController = async (
     const { userId, date, time } = req.body;
     const result = await scheduleReservationService({ date, time, userId });
 
-    if (result) {
-      return res.status(201).json(result);
-    } else {
-      return res.status(409).json({ message: "Reservation already scheduled" });
-    }
+    return res.status(201).json(result);
   } catch (error) {
-    return res.status(500).json({ message: error });
+    console.log("ERROR CONTROLLER:", error);
+
+    if (error instanceof Error) {
+      return res.status(400).json({
+        message: error.message,
+      });
+    }
+
+    return res.status(500).json({
+      message: "Internal Server Error",
+    });
   }
 };
 
@@ -61,6 +67,8 @@ export const cancelReservationController = async (
 ) => {
   try {
     const { id } = req.params;
+    console.log("test");
+
     const result = await cancelReservationService(Number(id));
     if (result) {
       return res
@@ -73,3 +81,6 @@ export const cancelReservationController = async (
     return res.status(500).json({ message: error });
   }
 };
+
+
+

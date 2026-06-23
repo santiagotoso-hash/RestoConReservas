@@ -1,17 +1,19 @@
 import { Request, Response } from "express";
-import { ReservationModel, UserModel } from "../config/dataSource";
 import Reservation from "../entities/Reservation";
+import ReservationRepository from "../repositories/ReservationRepository";
+import UserRepository from "../repositories/UserRepository";
+import { log } from "node:console";
 
 //GET TODAS LAS RESERVAS
 export const getAllReservationsService = async (): Promise<Reservation[]> => {
-  return await ReservationModel.find();
+  return await ReservationRepository.find();
 };
 
 // GET RESERVA POR ID
 export const getReservationByIdService = async (
   id: number,
 ): Promise<Reservation | null> => {
-  return ReservationModel.findOneBy({ id });
+  return ReservationRepository.findOneBy({ id });
 };
 
 // AGENDAR RESERVA
@@ -24,21 +26,39 @@ export const scheduleReservationService = async ({
   time: string;
   userId: number;
 }): Promise<Reservation | null> => {
-  const user = await UserModel.findOneBy({
+  const user = await UserRepository.findOneBy({
     id: userId,
   });
-
   if (!user) {
-    return null;
+    throw new Error("User not found");
   }
 
-  const reservation = ReservationModel.create({
+  const existingReservation = await ReservationRepository.findOne({
+    where: {
+      date,
+      time,
+      user: {
+        id: userId,
+      },
+    },
+    relations: {
+      user: true,
+    },
+  });
+
+  if (existingReservation) {
+    throw new Error(
+      "This user already has a reservation for this date and time",
+    );
+  }
+
+  const reservation = ReservationRepository.create({
     date,
     time,
     status: "active",
     user,
   });
-  await ReservationModel.save(reservation);
+  await ReservationRepository.save(reservation);
   return reservation;
 };
 
@@ -47,13 +67,14 @@ export const scheduleReservationService = async ({
 export const cancelReservationService = async (
   id: number,
 ): Promise<Reservation | null> => {
-  const reservation = await ReservationModel.findOneBy({ id });
+  const reservation = await ReservationRepository.findOneBy({ id });
+console.log("teste");
 
   if (!reservation || reservation.status === "cancelled") {
     return null;
   }
 
   reservation.status = "cancelled";
-  await ReservationModel.save(reservation);
+  await ReservationRepository.save(reservation);
   return reservation;
 };

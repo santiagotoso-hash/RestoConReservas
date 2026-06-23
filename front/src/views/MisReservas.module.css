@@ -1,0 +1,23 @@
+.CardConteiner {
+  display: flex;
+  justify-content: center;
+  width: 80%;
+  margin: 0 auto;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+
+/* .CardReservation {
+  display: flex;
+  justify-content: center;
+  background-color: azure;
+  width: 20%;
+  border-radius: 10px;
+  text-align: center;
+  margin-left: 20px;
+  margin-top: 40px;
+  padding: 20px;
+  border: 2px solid #ff0000;
+  border-color: rgb(245, 7, 7);
+} */
