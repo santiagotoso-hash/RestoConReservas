@@ -20,7 +20,10 @@ const MisReservas = () => {
         const res = await axios.get(
           `http://localhost:3100/reservations/user/${user.id}`,
         );
-        setReservas(res.data);
+        const reservasOrdenadas = res.data.sort(
+          (a, b) => new Date(b.date) - new Date(a.date),
+        );
+        setReservas(reservasOrdenadas);
 
         localStorage.setItem("reservas", JSON.stringify(res.data));
       } catch (error) {

@@ -1,11 +1,34 @@
 import styles from "./NavBar.module.css";
 import logoApp from "../assets/appicon.png";
 import zapLogo from "../assets/whatsappLogo.png";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import Swal from "sweetalert2";
 
 const NavBar = ({ isLogged }) => {
   // const isLogged = localStorage.getItem("isLogged") === "true";
+  const navigate = useNavigate();
 
+  const handleLogout = () => {
+    Swal.fire({
+      title: "¿Cerrar sesión?",
+      text: "Deberás volver a iniciar sesión.",
+      icon: "question",
+      showCancelButton: true,
+      confirmButtonText: "Sí, cerrar sesión",
+      cancelButtonText: "Cancelar",
+    }).then((result) => {
+      if (result.isConfirmed) {
+        localStorage.removeItem("isLogged");
+        localStorage.removeItem("user");
+        localStorage.removeItem("reservas");
+        localStorage.removeItem("expiresAt");
+
+        navigate("/");
+
+        window.location.reload();
+      }
+    });
+  };
   // console.log("isLogged =", isLogged);
   console.log("localStorage =", localStorage.getItem("isLogged"));
   console.log("RENDER NavBar");
@@ -65,6 +88,13 @@ const NavBar = ({ isLogged }) => {
           <div className={styles.buttonBottom}></div>
           <div className={styles.buttonBase}></div>
         </button>
+        {isLogged && (
+          <button className={styles.button} onClick={handleLogout}>
+            <span className={styles.buttonTop}>Cerrar sesión</span>
+            <div className={styles.buttonBottom}></div>
+            <div className={styles.buttonBase}></div>
+          </button>
+        )}
       </div>
       <div className={styles.telefono}>
         <img src={zapLogo} alt="Zap Logo" width={47} height={47} />

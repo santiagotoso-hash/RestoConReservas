@@ -46,7 +46,7 @@ const Register = () => {
     const formToSend = {
       date: form.date,
       time: form.time,
-      // userId: user.id,
+      userId: user.id,
     };
 
     // 🔹 3. VALIDACIÓN
