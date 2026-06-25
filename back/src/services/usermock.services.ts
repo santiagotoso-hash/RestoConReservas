@@ -12,8 +12,8 @@ export const getUserByIdService = (id: number): User | undefined => {
   return result;
 };
 
-export const createUserService = (newUser: UserDTO): User | undefined => {
-  const { name, email, birthdate, nDni, password } = newUser;
+export const createUserService = async (newUser: UserDTO): Promise<User | undefined> => {
+  const { username, email, birthdate, nDni, password } = newUser;
 
   const isUserExist = usersMocks.find(
     (user) => user.email === email || user.nDni === nDni,
@@ -23,7 +23,7 @@ export const createUserService = (newUser: UserDTO): User | undefined => {
     return undefined;
   }
 
-  const newUserId = credentialsService({
+  const newUserId = await credentialsService({
     username: email,
     password,
   });
@@ -34,7 +34,7 @@ export const createUserService = (newUser: UserDTO): User | undefined => {
 
   const newUserCreated: User = {
     id: usersMocks.length + 1,
-    name,
+    username,
     birthdate,
     email,
     nDni,

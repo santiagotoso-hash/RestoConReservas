@@ -3,7 +3,7 @@ import { UserData, UserDTO, User } from "../types/users.types";
 export const usersMocks: User[] = [
   {
     id: 1,
-    name: "Santiago Toso",
+    username: "Santiago Toso",
     email: "santiago.toso@example.com",
     birthdate: new Date("1990-04-15"),
     nDni: "24356789",
@@ -11,7 +11,7 @@ export const usersMocks: User[] = [
   },
   {
     id: 2,
-    name: "María Pérez",
+    username: "María Pérez",
     email: "maria.perez@example.com",
     birthdate: new Date("1985-11-03"),
     nDni: "30511222",
@@ -19,7 +19,7 @@ export const usersMocks: User[] = [
   },
   {
     id: 3,
-    name: "Carlos Gómez",
+    username: "Carlos Gómez",
     email: "carlos.gomez@example.com",
     birthdate: new Date("1998-07-21"),
     nDni: "40199877",

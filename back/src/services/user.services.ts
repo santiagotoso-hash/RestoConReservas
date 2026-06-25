@@ -86,12 +86,17 @@ export const createUserService = async (newUser: UserDTO) => {
 export const validateUserService = async (
   credential: LoginDTO,
 ): Promise<User | undefined> => {
-  const { email, password } = credential;
+  const { email, username, password } = credential;
+
+  if (!email && !username) {
+    return undefined;
+  }
 
   const user = await UserRepository.findOne({
-    where: {
-      email,
-    },
+    where: [
+      { email: email || "" },
+      { username: username || "" }
+    ],
     relations: {
       credential: true,
     },

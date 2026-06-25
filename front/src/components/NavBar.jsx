@@ -55,33 +55,32 @@ const NavBar = ({ isLogged }) => {
           <div className={styles.buttonBase}></div>
         </button>
 
-        <button
-          className={`${styles.button} ${!isLogged ? styles.disabled : ""}`}
-        >
-          {isLogged ? (
-            <Link to="/reservas" className={styles.buttonTop}>
-              Mis Reservas
-            </Link>
-          ) : (
-            <span className={`${styles.buttonTop} ${styles.disabledText}`}>
-              🔒 Reservas
-            </span>
-          )}
+        <button className={styles.button}>
+          <Link
+            to={isLogged ? "/reservas" : "/login"}
+            className={styles.buttonTop}
+          >
+            Mis Reservas
+          </Link>
 
           <div className={styles.buttonBottom}></div>
           <div className={styles.buttonBase}></div>
         </button>
 
         <button className={styles.button}>
-          <Link to="/ReservaDeMesas" className={styles.buttonTop}>
+          <Link
+            to={isLogged ? "/reservademesas" : "/login"}
+            className={styles.buttonTop}
+          >
             Reservar ahora
           </Link>
+
           <div className={styles.buttonBottom}></div>
           <div className={styles.buttonBase}></div>
         </button>
 
         <button className={styles.button}>
-          <Link to="/contact" className={styles.buttonTop}>
+          <Link to="/contacto" className={styles.buttonTop}>
             Contacto
           </Link>
 

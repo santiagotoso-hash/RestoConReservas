@@ -16,8 +16,9 @@ reservationRoutes.get("/", getAllReservationConstroller);
 
 // GET APPOINTMENTS by UserId
 reservationRoutes.get("/user/:id", getReservationByUserIdController);
-// // GET APPOINTMENTS by ID
-// reservationRoutes.get("/:id", getReservationByIdController);
+
+// GET APPOINTMENTS by ID
+reservationRoutes.get("/:id", getReservationByIdController);
 
 // CREATE APPOINTMENT
 reservationRoutes.post("/schedule", createReservationController);
@@ -27,3 +28,4 @@ reservationRoutes.put("/cancel/:id", cancelReservationController);
 console.log("RESERVATION ROUTES LOADED");
 
 export default reservationRoutes;
+//

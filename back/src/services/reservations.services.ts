@@ -70,8 +70,12 @@ export const cancelReservationService = async (
   const reservation = await ReservationRepository.findOneBy({ id });
   console.log("teste");
 
-  if (!reservation || reservation.status === "cancelled") {
+  if (!reservation) {
     return null;
+  }
+
+  if (reservation.status === "cancelled") {
+    throw new Error("La reserva ya se encuentra cancelada");
   }
 
   reservation.status = "cancelled";

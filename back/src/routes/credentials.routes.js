@@ -1,0 +1,10 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const credentials_service_1 = require("../services/credentials.service");
+const router = (0, express_1.Router)();
+// router.get("/", credentialsService);
+router.post("/", credentials_service_1.credentialsService);
+// router.put("/:id", updateCredential);
+// router.delete("/:id", deleteCredential);
+exports.default = router;

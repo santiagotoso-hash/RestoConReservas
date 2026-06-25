@@ -1,9 +1,10 @@
 import Reservation from "../entities/Reservation";
-import { ReservationModel, UserModel } from "../config/dataSource";
+import ReservationRepository from "../repositories/ReservationRepository";
+import UserRepository from "../repositories/UserRepository";
 
 // TRAER TODAS LAS RESERVAS
 export const getAllReservationsService = async (): Promise<Reservation[]> => {
-  return await ReservationModel.find({
+  return await ReservationRepository.find({
     relations: {
       user: true,
     },
@@ -14,7 +15,7 @@ export const getAllReservationsService = async (): Promise<Reservation[]> => {
 export const getReservationByIdService = async (
   id: number
 ): Promise<Reservation | null> => {
-  return await ReservationModel.findOne({
+  return await ReservationRepository.findOne({
     where: { id },
     relations: {
       user: true,
@@ -32,20 +33,20 @@ export const scheduleAppointmentService = async ({
   time: string;
   userId: number;
 }): Promise<Reservation | null> => {
-  const user = await UserModel.findOneBy({ id: userId });
+  const user = await UserRepository.findOneBy({ id: userId });
 
   if (!user) {
     return null;
   }
 
-  const reservation = ReservationModel.create({
+  const reservation = ReservationRepository.create({
     date,
     time,
     status: "active",
     user,
   });
 
-  await ReservationModel.save(reservation);
+  await ReservationRepository.save(reservation);
 
   return reservation;
 };
@@ -54,7 +55,7 @@ export const scheduleAppointmentService = async ({
 export const cancelReservationService = async (
   id: number
 ): Promise<number | null> => {
-  const reservation = await ReservationModel.findOneBy({ id });
+  const reservation = await ReservationRepository.findOneBy({ id });
 
   if (!reservation || reservation.status === "cancelled") {
     return null;
@@ -62,7 +63,7 @@ export const cancelReservationService = async (
 
   reservation.status = "cancelled";
 
-  await ReservationModel.save(reservation);
+  await ReservationRepository.save(reservation);
 
   return reservation.id;
 };

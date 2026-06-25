@@ -64,6 +64,13 @@ export const getUserbyName = async (req: Request, res: Response) => {
 export const registerUser = async (req: Request, res: Response) => {
   const { email, birthdate, nDni, username, password, profileImage } = req.body;
   const photoPath = req.file?.path;
+
+  if (!username || !email || !birthdate || !nDni || !password) {
+    return res.status(400).json({
+      message: "Todos los campos son obligatorios: username, email, birthdate, nDni y password",
+    });
+  }
+
   try {
     const result = await createUserService({
       // name,
@@ -144,10 +151,10 @@ export const deleteUser = async (req: Request, res: Response) => {
 
 // LOGIN USUARIO
 export const loginUserController = async (req: Request, res: Response) => {
-  const { email, password } = req.body;
+  const { email, username, password } = req.body;
 
   try {
-    const user = await validateUserService({ email, password } as LoginDTO);
+    const user = await validateUserService({ email, username, password } as LoginDTO);
 
     if (!user) {
       return res.status(401).json({

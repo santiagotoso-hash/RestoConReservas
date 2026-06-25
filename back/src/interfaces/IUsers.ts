@@ -16,6 +16,7 @@ export interface User extends UserData {
 }
 
 export interface LoginDTO {
-  email: string;
+  email?: string;
+  username?: string;
   password: string;
 }

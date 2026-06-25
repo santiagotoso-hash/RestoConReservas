@@ -2,7 +2,7 @@
 
 ## Rutas
 
-### GET /user/:id
+### GET /users/:id
 
 - **Descripción:** Obtiene un usuario por su id junto con sus turnos.
 - **Parámetros:** id: id del usuario.
@@ -37,7 +37,7 @@
   }
   ```
 
-### POST /user/register
+### POST /users/register
 
 - **Descripción:** Crea un nuevo usuario.
 - **Parámetros:**
@@ -74,11 +74,11 @@
       "email": "cgomez@mail.com",
       "birthdate": "1990-01-01",
       "nDni": 12345678
-      }
-   }
-   ```
+    }
+  }
+  ```
 
-### GET /turns/:id
+### GET /reservations/:id
 
 - **Descripción:** Obtiene el detalle de un turno.
 
@@ -88,7 +88,7 @@
   - 200: Si el turno fue encontrado.
   - 404: Si el turno no fue encontrado.
 
-### POST /turns/schedule
+### POST /reservations/schedule
 
 - **Descripción:** Crea un nuevo turno.
 - **Parámetros:**
@@ -97,10 +97,10 @@
   - userId: id del usuario.
 
 - **Respuesta:**
-    - 201: Si el turno fue creado.
-    - 400: Si los datos son incorrectos.
+  - 201: Si el turno fue creado.
+  - 400: Si los datos son incorrectos.
 
-### PUT /turns/cancel/:id
+### PUT /reservations/cancel/:id
 
 - **Descripción:** Cancela un turno.
 - **Parámetros:** id: id del turno.
@@ -109,11 +109,10 @@
   - 200: Si el turno fue cancelado.
   - 404: Si el turno no fue encontrado.
 
-### GET /turns
+### GET /reservations
 
 - **Descripción:** Obtiene todos los turnos.
 
 - **Respuesta:**
   - 200: Si los turnos fueron encontrados.
   - 404: Si no se encontraron turnos.
-

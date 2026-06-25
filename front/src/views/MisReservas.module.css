@@ -1,6 +1,6 @@
 body {
-  background-image: url("../assets/mesacomida.jpg");
-  background-size: cover;
+  background-color: black;
+  size: 100%;
 }
 
 .title {

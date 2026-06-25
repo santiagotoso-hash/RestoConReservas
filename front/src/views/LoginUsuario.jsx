@@ -2,18 +2,23 @@ import styles from "./LoginUsuario.module.css";
 import { useState } from "react";
 import { validate } from "../helpers/validate";
 import axios from "axios";
+import Swal from "sweetalert2";
+import { Link, useNavigate } from "react-router-dom";
 
-const Login = () => {
+const Login = ({ login }) => {
+  const navigate = useNavigate();
+
   const [userData, setUserData] = useState({
     email: "",
     password: "",
   });
 
   const [errors, setErrors] = useState({
-    email: "Email is requiered",
-    password: "Password is requiered",
+    email: "Email is required",
+    password: "Password is required",
   });
-  console.log(errors);
+
+  const [serverError, setServerError] = useState("");
 
   const handleInputChange = (event) => {
     const { name, value } = event.target;
@@ -24,14 +29,9 @@ const Login = () => {
     };
 
     setUserData(updateUserData);
-
-    const errors = validate(updateUserData);
-    setErrors(errors);
+    setErrors(validate(updateUserData));
   };
 
-  const [serverError, setServerError] = useState("");
-
-  //la peticion al backend
   const handleOnSubmit = async (event) => {
     event.preventDefault();
 
@@ -41,13 +41,33 @@ const Login = () => {
         userData,
       );
 
-      alert(`Bienvenido ${response.data.user.username}`);
+      // Guardar usuario
+      localStorage.setItem("user", JSON.stringify(response.data.user));
 
-      console.log(response.data);
+      // Actualizar estado global de login
+      login();
 
       setServerError("");
+
+      Swal.fire({
+        icon: "success",
+        title: "¡Bienvenido!",
+        text: `Hola ${response.data.user.username}`,
+        confirmButtonText: "Continuar",
+      }).then(() => {
+        navigate("/reservas");
+      });
     } catch (error) {
-      setServerError(error.response.data.message);
+      setServerError(
+        error.response?.data?.message || "Error al iniciar sesión",
+      );
+
+      Swal.fire({
+        icon: "error",
+        title: "Acceso denegado",
+        text:
+          error.response?.data?.message || "Usuario o contraseña incorrectos",
+      });
     }
   };
 
@@ -57,6 +77,7 @@ const Login = () => {
 
       <div>
         <label>EMAIL:</label>
+
         <input
           type="text"
           value={userData.email}
@@ -64,11 +85,13 @@ const Login = () => {
           placeholder="Ingrese email"
           onChange={handleInputChange}
         />
+
         {errors.email && <p style={{ color: "red" }}>{errors.email}</p>}
       </div>
 
       <div>
-        <label>PASSWORD: </label>
+        <label>PASSWORD:</label>
+
         <input
           type="password"
           value={userData.password}
@@ -76,11 +99,19 @@ const Login = () => {
           placeholder="Ingrese la contraseña"
           onChange={handleInputChange}
         />
+
         {errors.password && <p style={{ color: "red" }}>{errors.password}</p>}
       </div>
 
       {serverError && <p style={{ color: "red" }}>{serverError}</p>}
-      <button type="submit">SUBMIT</button>
+
+      <button type="submit" disabled={Object.keys(errors).length > 0}>
+        INGRESAR
+      </button>
+      {/* BOTÓN REGISTRARSE */}
+      <Link to="/register" className={styles.registerLink}>
+        Registrarse
+      </Link>
     </form>
   );
 };

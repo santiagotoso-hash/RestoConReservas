@@ -68,38 +68,46 @@ const Register = () => {
   const validate = (form) => {
     const errors = {};
 
+    // USERNAME
     if (!form.username.trim()) {
       errors.username = "El usuario es obligatorio";
+    } else if (!/^[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+$/.test(form.username)) {
+      errors.username = "El nombre de usuario solo puede contener letras";
     }
 
+    // EMAIL
     if (!form.email.trim()) {
       errors.email = "El email es obligatorio";
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
+      errors.email = "Ingrese un email válido";
     }
 
+    // FECHA DE NACIMIENTO
     if (!form.birthdate) {
       errors.birthdate = "La fecha es obligatoria";
     }
 
+    // DNI
     if (!form.nDni.trim()) {
       errors.nDni = "El DNI es obligatorio";
+    } else if (!/^\d{8}$/.test(form.nDni)) {
+      errors.nDni = "El DNI debe contener exactamente 8 números";
     }
 
+    // PASSWORD
     if (!form.password) {
       errors.password = "La contraseña es obligatoria";
-    } else if (!/(?=.*[A-Za-z])(?=.*\d)/.test(form.password)) {
+    } else if (
+      !/^(?=.*[a-z])(?=.*[A-Z])(?=.*[@$!%*#?&._-]).{6,}$/.test(form.password)
+    ) {
       errors.password =
-        "La contraseña debe contener al menos una letra y un número";
+        "Debe tener mínimo 6 caracteres, una mayúscula, una minúscula y un carácter especial";
     }
 
+    // CONFIRM PASSWORD
     if (!form.confirmPassword) {
       errors.confirmPassword = "Debe confirmar la contraseña";
-    }
-
-    if (
-      form.password &&
-      form.confirmPassword &&
-      form.password !== form.confirmPassword
-    ) {
+    } else if (form.password !== form.confirmPassword) {
       errors.confirmPassword = "Las contraseñas no coinciden";
     }
 
