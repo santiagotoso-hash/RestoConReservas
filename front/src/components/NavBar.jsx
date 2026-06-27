@@ -3,10 +3,15 @@ import logoApp from "../assets/appicon.png";
 import zapLogo from "../assets/whatsappLogo.png";
 import { Link, useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
+import { useContext } from "react";
+import { AuthContext } from "../context/AuthContext";
 
-const NavBar = ({ isLogged }) => {
-  // const isLogged = localStorage.getItem("isLogged") === "true";
+const NavBar = () => {
   const navigate = useNavigate();
+  const { isLogged, logout, user } = useContext(AuthContext);
+
+  console.log("isLogged:", isLogged);
+  console.log("user:", user);
 
   const handleLogout = () => {
     Swal.fire({
@@ -18,20 +23,11 @@ const NavBar = ({ isLogged }) => {
       cancelButtonText: "Cancelar",
     }).then((result) => {
       if (result.isConfirmed) {
-        localStorage.removeItem("isLogged");
-        localStorage.removeItem("user");
-        localStorage.removeItem("reservas");
-        localStorage.removeItem("expiresAt");
-
+        logout();
         navigate("/");
-
-        window.location.reload();
       }
     });
   };
-  // console.log("isLogged =", isLogged);
-  console.log("localStorage =", localStorage.getItem("isLogged"));
-  console.log("RENDER NavBar");
 
   return (
     <div className={styles.NavBarConteiner}>

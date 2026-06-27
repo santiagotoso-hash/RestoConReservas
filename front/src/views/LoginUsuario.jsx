@@ -1,12 +1,14 @@
 import styles from "./LoginUsuario.module.css";
-import { useState } from "react";
+import { useState, useContext } from "react";
 import { validate } from "../helpers/validate";
 import axios from "axios";
 import Swal from "sweetalert2";
 import { Link, useNavigate } from "react-router-dom";
+import { AuthContext } from "../context/AuthContext";
 
-const Login = ({ login }) => {
+const Login = () => {
   const navigate = useNavigate();
+  const { login } = useContext(AuthContext);
 
   const [userData, setUserData] = useState({
     email: "",
@@ -42,10 +44,8 @@ const Login = ({ login }) => {
       );
 
       // Guardar usuario
-      localStorage.setItem("user", JSON.stringify(response.data.user));
-
-      // Actualizar estado global de login
-      login();
+      login(response.data.user);
+      console.log("Usuario logueado:", response.data.user);
 
       setServerError("");
 
@@ -58,6 +58,11 @@ const Login = ({ login }) => {
         navigate("/reservas");
       });
     } catch (error) {
+      console.log("ERROR COMPLETO:", error);
+      console.log("response:", error.response);
+      console.log("message:", error.message);
+      console.log("stack:", error.stack);
+
       setServerError(
         error.response?.data?.message || "Error al iniciar sesión",
       );
@@ -97,6 +102,7 @@ const Login = ({ login }) => {
           value={userData.password}
           name="password"
           placeholder="Ingrese la contraseña"
+          autoComplete="current-password"
           onChange={handleInputChange}
         />
 
